@@ -171,10 +171,10 @@ jobs:
         run: cargo build --release -p larp
 
       - name: Upload test binary (7-day artifact)
-     if: steps.filter.outputs.code_changed == 'true'
-     uses: actions/upload-artifact@v4
-     with:
-       name: larp-${{ github.sha }}
-       path: target/release/larp.exe
-       retention-days: 7
-       if-no-files-found: error
+        if: steps.filter.outputs.code_changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: larp-${{ github.sha }}
+          path: target/release/larp.exe
+          retention-days: 7
+          if-no-files-found: error
